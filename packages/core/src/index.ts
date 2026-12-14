@@ -6,3 +6,4 @@ export { SHAREX_CAPTURES, DEFAULT_SHAREX, ORBIT_OPEN, ORBIT_RELEASE, ORBIT_TARGE
 export { DEFAULT_LIBRARY, defaultMap } from './engine/defaults.js';
 export { validateMap } from './engine/validate.js';
 export { WM_INPUT, registerSink, readInput, type RawEvent } from './input/rawinput.js';
+export { aimedIndex, leftOrbit, onRelease, DEFAULT_GEOMETRY } from './orbit/aim.js';

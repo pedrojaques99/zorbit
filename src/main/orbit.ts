@@ -8,13 +8,11 @@ import { BrowserWindow, globalShortcut, ipcMain, screen } from 'electron';
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { tmpdir } from 'node:os';
-import { ORBIT_TARGET_FILE, type Action } from '@orbit-mouse/core';
+import { ORBIT_TARGET_FILE, aimedIndex, leftOrbit, onRelease, type Action } from '@orbit-mouse/core';
 import { loadMap, runAction } from './engine';
 
 // Must match src/renderer/src/orbit.tsx and the @visant/orbit-menu defaults.
-const W = 320, H = 280, CX = 160, CY = 170, RADIUS = 100, SPREAD = 160;
-const DEAD = RADIUS * 0.45;   // releasing nearer than this to the centre aims at nothing
-const AWAY = RADIUS * 2.2;    // further than this, the cursor left the arc: close
+const W = 320, H = 280, CX = 160, CY = 170;
 const OPEN = 'Control+Alt+Shift+F22', RELEASE = 'Control+Alt+Shift+F23';
 
 let win: BrowserWindow | null = null;
@@ -46,15 +44,9 @@ function distance() {
 }
 
 function aimed(): number | null {
-  if (!win?.isVisible() || !actions.length) return null;
+  if (!win?.isVisible()) return null;
   const { dx, dy } = distance();
-  if (Math.hypot(dx, dy) < DEAD) return null;
-  const n = actions.length;
-  const angles = n === 1 ? [-90] : actions.map((_, i) => -90 - SPREAD / 2 + (SPREAD * i) / (n - 1));
-  const a = (Math.atan2(dy, dx) * 180) / Math.PI;
-  let best = 0, min = Infinity;
-  angles.forEach((t, i) => { const d = Math.abs(((a - t + 540) % 360) - 180); if (d < min) { min = d; best = i; } });
-  return min <= 50 ? best : null;
+  return aimedIndex(dx, dy, actions.length);
 }
 
 function follow() {
@@ -63,7 +55,7 @@ function follow() {
   aimTimer = setInterval(() => {
     if (!win?.isVisible()) return clearInterval(aimTimer);
     const { dx, dy } = distance();
-    if (Math.hypot(dx, dy) > AWAY) return hide();
+    if (leftOrbit(dx, dy)) return hide();
     const i = aimed();
     if (i !== lastAim) { lastAim = i; win.webContents.send('orbit:aim', i); }
   }, 33);
@@ -105,8 +97,9 @@ async function run(id: string) {
 /** Released the wheel: aimed = fire it; nothing aimed = you gave up, close. */
 function release() {
   if (!win?.isVisible()) return;
-  const i = aimed();
-  if (i === null) hide(); else run(actions[i].id);
+  const { dx, dy } = distance();
+  const r = onRelease(dx, dy, actions.length);
+  if ('close' in r) hide(); else run(actions[r.fire].id);
 }
 
 export function initOrbit() {
