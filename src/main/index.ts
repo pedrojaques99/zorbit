@@ -29,8 +29,10 @@ function listen(w: BrowserWindow) {
 ipcMain.handle('detect', () => detectMice());
 // 7Panel Studio owns the macro pad (its AHK sends F13–F24 and plays/opens what is configured).
 // We only read its config to draw the keys the way 7Panel does; editing stays in 7Panel.
-const SEVENPANEL_CONFIG = process.env.SEVENPANEL_CONFIG ?? 'Z:\\Cursor\\7panel_studio\\backend\\keyboard_config.json';
+// Point SEVENPANEL_CONFIG at 7Panel's backend/keyboard_config.json to draw the pad's labels.
+const SEVENPANEL_CONFIG = process.env.SEVENPANEL_CONFIG ?? '';
 ipcMain.handle('sevenpanel:buttons', () => {
+  if (!SEVENPANEL_CONFIG) return null;
   try { return JSON.parse(readFileSync(SEVENPANEL_CONFIG, 'utf8')).buttons ?? null; } catch { return null; }
 });
 ipcMain.handle('calibration:get', () => readCalibrations());

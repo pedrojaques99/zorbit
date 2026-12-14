@@ -2,7 +2,7 @@
 
 App público (MIT) que **acha qualquer mouse**, conta os botões, **desenha o modelo da pessoa** e deixa
 mapear cada botão, roda e gesto por aplicativo, com a órbita no cursor e o print que não trava.
-Nasceu da tela /mouse do Jaques Studio (`Z:\Cursor\jaques-os\PLANO-mouse.md`), que vai passar a
+Nasceu da tela /mouse do Jaques Studio, que vai passar a
 consumir este motor. Referência visual do dono: foto do mouse com rótulos e linhas de chamada,
 lista de perfis por app à esquerda, inspetor à direita.
 
