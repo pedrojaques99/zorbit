@@ -1,4 +1,4 @@
-# PLANO — orbit-mouse (nome provisório)
+# PLANO — zorbit
 
 App público (MIT) que **acha qualquer mouse**, conta os botões, **desenha o modelo da pessoa** e deixa
 mapear cada botão, roda e gesto por aplicativo, com a órbita no cursor e o print que não trava.
@@ -33,7 +33,7 @@ Decisões do dono (2026-12-14): **Windows primeiro**; imagem = **desenho gerado 
 4. [ ] **Foto opcional** — gera a imagem de cima do modelo pelo nome (chave da própria pessoa), e as âncoras
        entram nela por um modelo de visão ou arrastando cada rótulo até o botão (fica salvo por modelo).
 5. [ ] **Motor** — extrair do Studio: `ahk-acao.cjs` (função → AutoHotkey), mapa por app, órbita no cursor,
-       ShareX como o Win+Shift+S. O Studio passa a importar `@orbit-mouse/core`.
+       ShareX como o Win+Shift+S. O Studio passa a importar `@zorbit/core`.
 6. [ ] **App** — Electron: perfis por app à esquerda, mouse com rótulos no meio, inspetor à direita.
 7. [ ] **Público** — README em inglês, LICENSE MIT, SECURITY, repo no GitHub do dono (pede o nome final e o ok).
 

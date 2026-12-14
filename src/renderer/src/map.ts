@@ -1,4 +1,4 @@
-import type { Action, Control, Mod, MouseMap } from '@orbit-mouse/core';
+import type { Action, Control, Mod, MouseMap } from '@zorbit/core';
 
 export const sameMods = (a: Mod[] = [], b: Mod[] = []) => a.length === b.length && a.every((m) => b.includes(m));
 

@@ -17,7 +17,7 @@ $p = Start-Process -FilePath $exe -ArgumentList "`"$root`"" -WorkingDirectory $r
 $h = [IntPtr]::Zero
 for ($i = 0; $i -lt $Wait * 4 -and $h -eq [IntPtr]::Zero; $i++) {
   Start-Sleep -Milliseconds 250
-  $h = (Get-Process electron -ErrorAction SilentlyContinue | Where-Object { $_.MainWindowTitle -eq 'orbit-mouse' } | Select-Object -First 1).MainWindowHandle
+  $h = (Get-Process electron -ErrorAction SilentlyContinue | Where-Object { $_.MainWindowTitle -eq 'zorbit' } | Select-Object -First 1).MainWindowHandle
   if ($null -eq $h) { $h = [IntPtr]::Zero }
 }
 if ($h -eq [IntPtr]::Zero) { throw 'window did not appear' }

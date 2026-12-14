@@ -4,11 +4,11 @@ import { app } from 'electron';
 import { execFile, spawn } from 'node:child_process';
 import { existsSync, mkdirSync, readFileSync, renameSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
-import { defaultMap, generateScript, oneShot, validateMap, type Action, type MouseMap } from '@orbit-mouse/core';
+import { defaultMap, generateScript, oneShot, validateMap, type Action, type MouseMap } from '@zorbit/core';
 
 const dir = () => app.getPath('userData');
 const mapFile = () => join(dir(), 'mouse-map.json');
-const scriptFile = () => join(dir(), 'orbit-mouse.ahk');
+const scriptFile = () => join(dir(), 'zorbit.ahk');
 
 export function loadMap(): MouseMap {
   try {
@@ -40,7 +40,7 @@ export interface EngineStatus {
 }
 
 export async function status(m = loadMap()): Promise<EngineStatus> {
-  const [mine, studio] = await Promise.all([ahkPids('orbit-mouse.ahk'), ahkPids('mouse.gerado.ahk')]);
+  const [mine, studio] = await Promise.all([ahkPids('zorbit.ahk'), ahkPids('mouse.gerado.ahk')]);
   return {
     ahk: existsSync(m.settings.ahk), sharex: existsSync(m.settings.sharex),
     running: mine.length > 0, conflict: studio.length ? 'Jaques Studio is driving the mouse (mouse.gerado.ahk).' : null,
@@ -55,7 +55,7 @@ function check(ahk: string, file: string) {
 }
 
 async function stop() {
-  for (const pid of await ahkPids('orbit-mouse.ahk')) { try { process.kill(pid); } catch { /* gone */ } }
+  for (const pid of await ahkPids('zorbit.ahk')) { try { process.kill(pid); } catch { /* gone */ } }
 }
 
 /** Saves the map, regenerates the script and (re)starts or stops the engine. */

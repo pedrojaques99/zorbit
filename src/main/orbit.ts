@@ -8,7 +8,7 @@ import { BrowserWindow, globalShortcut, ipcMain, screen } from 'electron';
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { tmpdir } from 'node:os';
-import { ORBIT_TARGET_FILE, aimedIndex, leftOrbit, onRelease, type Action } from '@orbit-mouse/core';
+import { ORBIT_TARGET_FILE, aimedIndex, leftOrbit, onRelease, type Action } from '@zorbit/core';
 import { loadMap, runAction } from './engine';
 
 // Must match src/renderer/src/orbit.tsx and the @visant/orbit-menu defaults.

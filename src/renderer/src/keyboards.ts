@@ -2,7 +2,7 @@
 // so the drawing lights up for the physical key whatever the language layout says.
 // Programmable keys (macro pads, Razer M1–M5) have no fixed code: they are `learn` slots that
 // take the signature of whatever the key sends during learning.
-import type { RawEvent } from '@orbit-mouse/core';
+import type { RawEvent } from '@zorbit/core';
 
 export interface KeySpec {
   id: string; label: string;

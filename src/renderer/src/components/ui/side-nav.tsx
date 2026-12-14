@@ -471,7 +471,7 @@ export const SideNavItem = React.forwardRef<HTMLAnchorElement, SideNavItemProps>
       ...props,
     };
 
-    // orbit-mouse: sem a régua de 2px na borda esquerda. O dono vetou faixa lateral em item
+    // zorbit: sem a régua de 2px na borda esquerda. O dono vetou faixa lateral em item
     // ativo (lê como slop de IA); o ativo fica marcado pelo fundo `muted` e pelo peso.
     const marca = null;
 

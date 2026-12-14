@@ -1,4 +1,4 @@
-# orbit-mouse
+# zorbit
 
 Finds any mouse on Windows, counts its buttons, draws your model and lets you map every button,
 the wheel and gestures per app. Hold the wheel and an **orbit** of actions opens around the cursor.

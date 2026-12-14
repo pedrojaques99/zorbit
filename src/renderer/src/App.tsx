@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
-import type { Action, Control, Mod, MouseMap, RawEvent } from '@orbit-mouse/core';
+import type { Action, Control, Mod, MouseMap, RawEvent } from '@zorbit/core';
 import type { EngineStatus } from '../../main/engine';
 import type { Calibration, DetectedMouse, PartId } from '../../shared/types';
 import { MouseArt, type PartState, type Shape } from './MouseArt';
@@ -156,8 +156,8 @@ export function App() {
 
   return (
     <div className="app">
-      <SideNav label="Devices and profiles" storageKey="orbit-mouse:nav" className="nav"
-        brand={<div className="brand"><span className="logo" aria-hidden /><div><b>orbit-mouse</b><small>{status ? (status.running ? 'Engine on' : status.conflict ? 'Studio drives the mouse' : 'Engine off') : '…'}</small></div></div>}
+      <SideNav label="Devices and profiles" storageKey="zorbit:nav" className="nav"
+        brand={<div className="brand"><span className="logo" aria-hidden /><div><b>zorbit</b><small>{status ? (status.running ? 'Engine on' : status.conflict ? 'Studio drives the mouse' : 'Engine off') : '…'}</small></div></div>}
         brandIcon={<span className="logo" aria-hidden />}
         footer={<button className="ghost" onClick={scan}>Rescan devices</button>}>
         <SideNavGroup label="Devices">

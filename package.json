@@ -1,5 +1,5 @@
 {
-  "name": "orbit-mouse",
+  "name": "zorbit",
   "version": "0.0.1",
   "private": true,
   "description": "Finds your mouse, counts its buttons, draws it, and lets you map every button, wheel and gesture per app.",
@@ -42,7 +42,7 @@
   },
   "main": "./out/main/index.js",
   "dependencies": {
-    "@orbit-mouse/core": "*",
+    "@zorbit/core": "*",
     "@radix-ui/react-tooltip": "^1.4.4",
     "cn": "^0.5.2",
     "koffi": "^2.16.4"

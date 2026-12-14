@@ -1,7 +1,7 @@
 import { app, BrowserWindow, ipcMain, shell } from 'electron';
 import { join } from 'node:path';
 import { readFileSync, writeFileSync, mkdirSync } from 'node:fs';
-import { detectMice, readInput, registerSink, WM_INPUT, type MouseMap } from '@orbit-mouse/core';
+import { detectMice, readInput, registerSink, WM_INPUT, type MouseMap } from '@zorbit/core';
 import type { Calibration } from '../shared/types';
 import { loadMap, runAction, saveMap, startOnBoot, status } from './engine';
 import { initOrbit } from './orbit';
@@ -57,7 +57,7 @@ ipcMain.handle('calibration:save', (_e, id: string, patch: Omit<Calibration, 'at
 function createWindow() {
   win = new BrowserWindow({
     width: 1240, height: 780, minWidth: 980, minHeight: 640,
-    backgroundColor: '#0d0e10', title: 'orbit-mouse', autoHideMenuBar: true,
+    backgroundColor: '#0d0e10', title: 'zorbit', autoHideMenuBar: true,
     webPreferences: { preload: join(__dirname, '../preload/index.js'), sandbox: true, contextIsolation: true },
   });
   win.webContents.setWindowOpenHandler(({ url }) => { if (url.startsWith('https://')) shell.openExternal(url); return { action: 'deny' }; });

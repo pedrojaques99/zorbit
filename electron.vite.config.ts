@@ -9,7 +9,7 @@ export default defineConfig({
       rollupOptions: { input: { index: resolve('src/main/index.ts') } },
       // The core ships TypeScript source from the workspace: bundle it. koffi and uiohook-napi
       // stay external (native binaries, loaded from node_modules).
-      externalizeDeps: { exclude: ['@orbit-mouse/core'] },
+      externalizeDeps: { exclude: ['@zorbit/core'] },
     },
   },
   preload: {
