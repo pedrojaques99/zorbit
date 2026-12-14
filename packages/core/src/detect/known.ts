@@ -19,6 +19,6 @@ export const VENDORS: Record<number, string> = {
  * Key: "vvvv:pppp" lowercase hex. Contributions: add a line, with the source of the count.
  */
 export const KNOWN_MODELS: Record<string, { vendor: string; model: string; buttons: number; horizontalWheel?: boolean; shape?: 'symmetric' | 'ergonomic' | 'vertical' }> = {
-  // Declares 5 buttons, has left, right and wheel click. Measured on a real unit, 2026-12.
-  '2717:5070': { vendor: 'Xiaomi', model: 'Wireless Mouse 3 Colorful', buttons: 3, shape: 'symmetric' },
+  // Declares 5 and has 5 (two side buttons), confirmed by the owner of one, 2026-12.
+  '2717:5070': { vendor: 'Xiaomi', model: 'Wireless Mouse 3 Colorful', buttons: 5, shape: 'symmetric' },
 };

@@ -16,7 +16,8 @@ Decisões do dono (2026-12-14): **Windows primeiro**; imagem = **desenho gerado 
 | Raw Input (`GetRawInputDeviceList/Info`) | toda coleção de mouse, VID/PID, nº de botões, roda horizontal | nome |
 | HID (`CreateFile` com acesso 0 + `HidD_*`/`HidP_GetButtonCaps`) | nome do produto, fabricante, botões **declarados** | botões físicos |
 
-- O Xiaomi Wireless Mouse 3 Colorful **declara 5 e tem 3**. Declarado é teto, não contagem.
+- Declarado é teto, não contagem: firmware barato arredonda pra 5. Só modelo conhecido ou a calibragem diz menos.
+  (O Xiaomi Wireless Mouse 3 Colorful declara 5 e **tem 5**: eu tinha registrado 3 sem medir, e o dono corrigiu.)
 - Teclado (BlackWidow) e macro pad também trazem uma coleção de mouse: entram na lista com `sharesKeyboard`
   e ficam no fim da ordem.
 - Tudo via **koffi** (FFI com binário pronto): sem build nativo, sem admin, sem PowerShell.

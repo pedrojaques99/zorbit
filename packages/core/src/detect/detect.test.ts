@@ -30,9 +30,9 @@ describe('rankPointers', () => {
     expect(r.slice(1).every((m) => m.confidence < 0.3)).toBe(true);
   });
 
-  test('known model wins the declared count', () => {
+  test('known model names the device and gives its physical count', () => {
     const [m] = rankPointers([p({ vid: 0x2717, pid: 0x5070, product: 'Xiaomi Wireless Mouse 3 Colorful', declaredButtons: 5 })]);
-    expect(m).toMatchObject({ vendor: 'Xiaomi', model: 'Wireless Mouse 3 Colorful', declaredButtons: 5, likelyButtons: 3 });
+    expect(m).toMatchObject({ vendor: 'Xiaomi', model: 'Wireless Mouse 3 Colorful', declaredButtons: 5, likelyButtons: 5 });
   });
 
   test('collections of one device collapse, vendor is not repeated in the model', () => {

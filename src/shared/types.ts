@@ -7,8 +7,15 @@ export type PartId =
 
 /** What the user actually pressed during calibration, per device id ("2717:5070"). */
 export interface Calibration {
-  parts: PartId[];
+  /** Mouse: the parts the user pressed. */
+  parts?: PartId[];
+  /** Keyboard: learned slot id (M1, K3…) → signature of what that key sends. */
+  keys?: Record<string, string>;
   at: string;
 }
 
-export type InputEvent = { part: PartId; at: number };
+/** What the orbit overlay shows when it opens. */
+export interface OrbitOpen {
+  profile: string;
+  actions: { id: string; name: string; icon?: string }[];
+}

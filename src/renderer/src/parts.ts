@@ -35,8 +35,10 @@ export function partsFor(m: DetectedMouse, cal: Calibration | undefined, calibra
     const ceiling = fromCount(Math.max(m.declaredButtons ?? 0, m.likelyButtons), m.hasHorizontalWheel);
     return sortParts([...ceiling, ...seen]);
   }
-  if (cal) return sortParts([...cal.parts, 'wheel-up', 'wheel-down']);
+  if (cal?.parts) return sortParts([...cal.parts, 'wheel-up', 'wheel-down']);
   return fromCount(m.likelyButtons, m.hasHorizontalWheel);
 }
 
 export const buttonCount = (parts: Iterable<PartId>) => [...parts].filter((p) => BUTTON_PARTS.includes(p)).length;
+
+export const EXTRA_NAME = { 'hold-middle': 'Hold wheel', 'gesture-up': 'Gesture ↑', 'gesture-down': 'Gesture ↓', 'gesture-left': 'Gesture ←', 'gesture-right': 'Gesture →' } as const;

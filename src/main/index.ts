@@ -1,11 +1,10 @@
 import { app, BrowserWindow, ipcMain, shell } from 'electron';
 import { join } from 'node:path';
 import { readFileSync, writeFileSync, mkdirSync } from 'node:fs';
-import uiohook from 'uiohook-napi';
-import { detectMice } from '@orbit-mouse/core';
-import type { Calibration, PartId } from '../shared/types';
-
-const { uIOhook, WheelDirection } = uiohook;
+import { detectMice, readInput, registerSink, WM_INPUT, type MouseMap } from '@orbit-mouse/core';
+import type { Calibration } from '../shared/types';
+import { loadMap, runAction, saveMap, startOnBoot, status } from './engine';
+import { initOrbit } from './orbit';
 
 // No local server, no remote content: the window talks to this process over IPC only.
 let win: BrowserWindow | null = null;
@@ -15,31 +14,39 @@ function readCalibrations(): Record<string, Calibration> {
   try { return JSON.parse(readFileSync(calibFile(), 'utf8')); } catch { return {}; }
 }
 
-/* Calibration: a global hook reports every button and wheel notch, from any window, so the user
- * can press buttons the OS or another tool would otherwise swallow. It runs only while the
- * calibration panel is open and never records position or keys. */
-const BUTTONS: Record<number, PartId> = { 1: 'left', 2: 'right', 3: 'middle', 4: 'back', 5: 'forward' };
-let hooking = false;
-const send = (part: PartId) => win?.webContents.send('input', { part, at: Date.now() });
-uIOhook.on('mousedown', (e) => { const p = BUTTONS[e.button as number]; if (p) send(p); });
-uIOhook.on('wheel', (e) => {
-  // libuiohook negates the Windows delta: a notch away from the user arrives as rotation < 0.
-  if (e.direction === WheelDirection.VERTICAL) send(e.rotation < 0 ? 'wheel-up' : 'wheel-down');
-  else send(e.rotation < 0 ? 'tilt-left' : 'tilt-right');
-});
-function hook(on: boolean) {
-  if (on === hooking) return;
-  hooking = on;
-  if (on) uIOhook.start(); else uIOhook.stop();
+/* Live input arrives through Raw Input on the main window, tagged with the device that sent it,
+ * so each drawing lights up only for its own device. It never records position. */
+function listen(w: BrowserWindow) {
+  const hwnd = w.getNativeWindowHandle().readBigUInt64LE(0);
+  const r = registerSink(hwnd);
+  if (!r.ok) console.error('[input] mouse/keyboard registration refused');
+  if (r.refused.length) console.error('[input] refused collections:', r.refused.join(' '));
+  w.hookWindowMessage(WM_INPUT, (_wp, lp) => {
+    for (const ev of readInput(lp.readBigUInt64LE(0))) w.webContents.send('input', ev);
+  });
 }
 
 ipcMain.handle('detect', () => detectMice());
+// 7Panel Studio owns the macro pad (its AHK sends F13–F24 and plays/opens what is configured).
+// We only read its config to draw the keys the way 7Panel does; editing stays in 7Panel.
+const SEVENPANEL_CONFIG = process.env.SEVENPANEL_CONFIG ?? 'Z:\\Cursor\\7panel_studio\\backend\\keyboard_config.json';
+ipcMain.handle('sevenpanel:buttons', () => {
+  try { return JSON.parse(readFileSync(SEVENPANEL_CONFIG, 'utf8')).buttons ?? null; } catch { return null; }
+});
 ipcMain.handle('calibration:get', () => readCalibrations());
-ipcMain.handle('calibration:listen', (_e, on: boolean) => hook(!!on));
-ipcMain.handle('calibration:save', (_e, id: string, parts: PartId[]) => {
-  if (!/^[0-9a-f]{4}:[0-9a-f]{4}$/.test(id) || !Array.isArray(parts)) throw new Error('bad calibration');
+ipcMain.handle('map:get', async () => { const map = loadMap(); return { map, status: await status(map) }; });
+ipcMain.handle('map:save', (_e, map: MouseMap) => saveMap(map));
+ipcMain.handle('action:test', async (_e, id: string) => {
+  const map = loadMap();
+  const a = map.library.find((x) => x.id === id);
+  if (!a || a.kind === 'orbit') return;
+  // Keys and text need the app you want to test them in: two seconds to click into it.
+  await runAction(a, map, { delayMs: a.kind === 'keys' || a.kind === 'text' ? 2000 : 0 });
+});
+ipcMain.handle('calibration:save', (_e, id: string, patch: Omit<Calibration, 'at'>) => {
+  if (!/^[0-9a-f]{4}:[0-9a-f]{4}$/.test(id) || typeof patch !== 'object') throw new Error('bad calibration');
   const all = readCalibrations();
-  all[id] = { parts: [...new Set(parts)], at: new Date().toISOString() };
+  all[id] = { ...all[id], ...patch, at: new Date().toISOString() };
   mkdirSync(app.getPath('userData'), { recursive: true });
   writeFileSync(calibFile(), JSON.stringify(all, null, 2));
   return all;
@@ -52,10 +59,15 @@ function createWindow() {
     webPreferences: { preload: join(__dirname, '../preload/index.js'), sandbox: true, contextIsolation: true },
   });
   win.webContents.setWindowOpenHandler(({ url }) => { if (url.startsWith('https://')) shell.openExternal(url); return { action: 'deny' }; });
-  win.on('closed', () => { win = null; hook(false); });
-  if (process.env.ELECTRON_RENDERER_URL) win.loadURL(process.env.ELECTRON_RENDERER_URL);
-  else win.loadFile(join(__dirname, '../renderer/index.html'));
+  win.on('closed', () => { win = null; });
+  // Renderer errors land in the terminal too: a blank window otherwise says nothing.
+  win.webContents.on('console-message', (e) => { if (e.level === 'error' || e.level === 'warning') console.error('[renderer]', e.message); });
+  listen(win);
+  // ORBIT_DEVICE=1532:011b opens on that device (used by scripts/shot.ps1).
+  const hash = process.env.ORBIT_DEVICE ? `device=${process.env.ORBIT_DEVICE}` : '';
+  if (process.env.ELECTRON_RENDERER_URL) win.loadURL(process.env.ELECTRON_RENDERER_URL + (hash ? '#' + hash : ''));
+  else win.loadFile(join(__dirname, '../renderer/index.html'), { hash });
 }
 
-app.whenReady().then(createWindow);
-app.on('window-all-closed', () => { hook(false); app.quit(); });
+app.whenReady().then(() => { createWindow(); initOrbit(); startOnBoot().catch((e) => console.error('[engine]', e)); });
+app.on('window-all-closed', () => app.quit());

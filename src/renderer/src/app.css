@@ -1,0 +1,31 @@
+/* Main window: Tailwind for the @visant registry pieces and the 7Panel copies, with the tokens
+   they read. Layout and drawings stay in styles.css. */
+@import "tailwindcss";
+/* The app sheet sits in the base layer so registry utilities (bg-, text-, rounded-) win over its
+   element rules like `button { background: none }`. Unlayered CSS beats every layer. */
+@import "./styles.css" layer(base);
+
+@theme inline {
+  --color-background: var(--bg);
+  --color-foreground: var(--fg);
+  --color-muted: var(--raised);
+  --color-muted-foreground: var(--fg-muted);
+  --color-border: var(--line);
+  --color-destructive: #f87171;
+}
+
+:root {
+  --background: var(--bg); --foreground: var(--fg); --muted: #26282d; --muted-foreground: #8b8f97; --border: #26282d;
+  --e-raised: 0 8px 24px rgb(0 0 0 / .45);
+  --dur-press: 120ms;
+  /* 7Panel Studio keyboard tokens (keyboard-ui/src/index.css) */
+  --bg-chassis: radial-gradient(ellipse at 30% 0%,#2e2f33 0%,transparent 60%), linear-gradient(160deg,#242527,#1a1b1d 50%,#141516);
+  --shadow-chassis: 0 2px 0 rgba(255,255,255,.06) inset, 0 -1.5px 0 rgba(0,0,0,1) inset, 0 45px 90px rgba(0,0,0,.85);
+  --bg-key-off: linear-gradient(145deg,#383a3d,#2a2b2e 55%,#1a1b1e);
+  --bg-key-on: linear-gradient(145deg,#2a2b2e,#1a1b1d);
+  --shadow-key-off: 0 9px 0 #111213, 0 12px 20px rgba(0,0,0,.6), inset 0 2px 0 rgba(255,255,255,.12), inset 0 -3px 6px rgba(0,0,0,.4);
+  --shadow-key-on: 0 3px 0 #000, inset 0 3px 6px rgba(0,0,0,.6), inset 0 1px 0 rgba(255,255,255,.05);
+  --status-ok: #00b860; --bg-active: rgba(255,255,255,0.08);
+  --text-70: rgba(255,255,255,0.7); --text-40: rgba(255,255,255,0.4); --text-20: rgba(255,255,255,0.2);
+  --radius-panel: 28px; --radius-key: 14px; --gap-standard: 12px; --key-size: 104px;
+}
