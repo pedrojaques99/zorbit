@@ -1,0 +1,11 @@
+{
+  "name": "@orbit-mouse/core",
+  "version": "0.0.1",
+  "type": "module",
+  "main": "./src/index.ts",
+  "license": "MIT",
+  "dependencies": {
+    "koffi": "^2.16.4",
+    "uiohook-napi": "^1.5.5"
+  }
+}

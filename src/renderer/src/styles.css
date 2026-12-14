@@ -1,0 +1,96 @@
+/* Tokens follow the Visant craft vocabulary (--brand, --r-*, --dur-*, --ease-out), so the app can
+   take a theme later without touching components. One accent only. */
+:root {
+  --bg: #0d0e10; --panel: #141518; --raised: #1b1d21; --line: #26282d; --line-strong: #34373d;
+  --fg: #ecedef; --muted: #8b8f97; --faint: #5d6169;
+  --brand: #52debb; --brand-ink: #06231c;
+  --r-control: 8px; --r-surface: 12px; --r-pill: 999px;
+  --dur-fast: 120ms; --dur-base: 200ms; --ease-out: cubic-bezier(.22, 1, .36, 1);
+  --focus: 0 0 0 2px var(--bg), 0 0 0 4px var(--brand);
+  color-scheme: dark;
+  font: 14px/1.45 "Inter", "Segoe UI Variable", "Segoe UI", system-ui, sans-serif;
+  color: var(--fg); background: var(--bg);
+}
+* { box-sizing: border-box; }
+body { margin: 0; height: 100vh; overflow: hidden; }
+button { font: inherit; color: inherit; background: none; border: 0; cursor: pointer; }
+button:focus-visible, .part:focus-visible { outline: none; box-shadow: var(--focus); }
+h1, h2 { margin: 0; font-weight: 600; letter-spacing: -0.01em; }
+h1 { font-size: 22px; } h2 { font-size: 16px; margin-bottom: 6px; }
+.muted { color: var(--muted); margin: 0 0 14px; } .small { font-size: 12px; }
+.mono { font-family: "Cascadia Mono", ui-monospace, monospace; font-size: 12.5px; }
+
+.app { display: grid; grid-template-columns: 248px 1fr 300px; height: 100vh; }
+.devices, .inspector { background: var(--panel); padding: 16px; overflow: auto; }
+.devices { border-right: 1px solid var(--line); }
+.inspector { border-left: 1px solid var(--line); padding: 20px; }
+
+.brand { display: flex; gap: 10px; align-items: center; margin-bottom: 22px; }
+.brand b { display: block; } .brand small { color: var(--muted); }
+.logo { width: 28px; height: 28px; border-radius: 50%; border: 2px solid var(--brand); position: relative; }
+.logo::after { content: ""; position: absolute; width: 6px; height: 6px; border-radius: 50%; background: var(--brand); top: -4px; left: 9px; }
+
+.section-title { display: flex; justify-content: space-between; align-items: center; color: var(--muted); font-size: 12px; margin: 0 4px 8px; }
+.devices ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 4px; }
+.device { width: 100%; text-align: left; padding: 10px 12px; border-radius: var(--r-control); display: grid; gap: 2px; align-content: start; transition: background var(--dur-fast) var(--ease-out); }
+.device:hover { background: var(--raised); }
+.device.on { background: var(--raised); box-shadow: inset 2px 0 0 var(--brand); }
+.device .name { font-weight: 500; }
+.device .meta { color: var(--muted); font-size: 12px; }
+.tags { display: flex; gap: 4px; flex-wrap: wrap; margin-top: 4px; }
+.tag { font-style: normal; line-height: 18px; font-size: 11px; padding: 1px 7px; border-radius: var(--r-pill); background: var(--line); color: var(--muted); }
+.tag.brand { background: color-mix(in srgb, var(--brand) 16%, transparent); color: var(--brand); }
+
+.ghost { color: var(--muted); padding: 4px 8px; border-radius: var(--r-control); }
+.ghost:hover { color: var(--fg); background: var(--raised); }
+.primary { background: var(--brand); color: var(--brand-ink); font-weight: 600; padding: 9px 14px; border-radius: var(--r-control); transition: filter var(--dur-fast); }
+.primary:hover { filter: brightness(1.08); }
+.primary:disabled { opacity: .4; cursor: default; filter: none; }
+.wide { width: 100%; margin-top: 18px; }
+.row { display: flex; gap: 8px; margin-top: 16px; }
+
+.stage { display: grid; grid-template-rows: auto 1fr auto; padding: 22px 28px 16px; min-width: 0; }
+.stage-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 16px; }
+.stage-head p { color: var(--muted); margin: 4px 0 0; }
+.seg { display: inline-flex; background: var(--panel); border: 1px solid var(--line); border-radius: var(--r-control); padding: 3px; }
+.seg button { padding: 5px 12px; border-radius: 6px; color: var(--muted); }
+.seg button.on { background: var(--raised); color: var(--fg); }
+.art-wrap { display: grid; place-items: center; min-height: 0; }
+.art { width: 100%; max-width: 980px; max-height: 100%; user-select: none; -webkit-user-select: none; }
+.hint { text-align: center; color: var(--faint); font-size: 12.5px; }
+.empty { color: var(--muted); padding: 8px 4px; } .empty.big { display: grid; place-items: center; height: 100%; }
+
+/* The drawing */
+.art .body { fill: #1a1c20; stroke: var(--line-strong); stroke-width: 1.5; vector-effect: non-scaling-stroke; }
+.art .seam { fill: none; stroke: #0d0e10; stroke-width: 1.5; stroke-linecap: round; }
+.part { cursor: pointer; outline: none; }
+.part .shape > * { fill: #23262b; stroke: var(--line-strong); stroke-width: 1; vector-effect: non-scaling-stroke; transition: fill var(--dur-base) var(--ease-out), stroke var(--dur-base); }
+.part .leader { fill: none; stroke: var(--line-strong); stroke-width: 1; transition: stroke var(--dur-base); }
+.part .dot { fill: var(--line-strong); }
+.part .label rect { fill: var(--panel); stroke: var(--line); transition: stroke var(--dur-base), fill var(--dur-base); }
+.part .label .t { fill: var(--fg); font-size: 17px; font-weight: 600; }
+.part .label .s { fill: var(--muted); font-size: 15px; }
+.part:hover .label rect { stroke: var(--line-strong); }
+.part:hover .shape > * { fill: #2b2e34; }
+
+.part.unconfirmed .shape > * { fill: transparent; stroke-dasharray: 3 3; }
+.part.unconfirmed .label { opacity: .55; }
+.part.confirmed .dot { fill: var(--brand); }
+
+.part.selected .label rect { stroke: var(--brand); fill: color-mix(in srgb, var(--brand) 8%, var(--panel)); }
+.part.selected .shape > *, .part.selected .leader { stroke: var(--brand); }
+.part.selected .dot { fill: var(--brand); }
+
+.part.lit .shape > * { fill: var(--brand); stroke: var(--brand); transition-duration: 0ms; }
+.part.lit .leader { stroke: var(--brand); transition-duration: 0ms; }
+.part.lit .label rect { stroke: var(--brand); transition-duration: 0ms; }
+
+.facts { display: grid; grid-template-columns: auto 1fr; gap: 8px 14px; margin: 14px 0 0; }
+.facts dt { color: var(--muted); } .facts dd { margin: 0; text-align: right; }
+.checklist { list-style: none; padding: 0; margin: 0; display: grid; gap: 6px; }
+.checklist li { display: flex; gap: 10px; align-items: center; color: var(--muted); }
+.checklist li.ok { color: var(--fg); }
+.tick { width: 18px; height: 18px; border-radius: 50%; border: 1px solid var(--line-strong); display: grid; place-items: center; font-size: 11px; }
+.ok .tick { background: var(--brand); border-color: var(--brand); color: var(--brand-ink); }
+
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; } }

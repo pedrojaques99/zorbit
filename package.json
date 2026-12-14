@@ -1,0 +1,45 @@
+{
+  "name": "orbit-mouse",
+  "version": "0.0.1",
+  "private": true,
+  "description": "Finds your mouse, counts its buttons, draws it, and lets you map every button, wheel and gesture per app.",
+  "license": "MIT",
+  "type": "module",
+  "workspaces": [
+    "packages/*"
+  ],
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "dev": "electron-vite dev",
+    "build": "electron-vite build",
+    "start": "electron-vite preview",
+    "detect": "tsx packages/core/src/cli.ts",
+    "test": "vitest run",
+    "typecheck": "tsc --noEmit -p tsconfig.node.json && tsc --noEmit -p tsconfig.web.json"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.12",
+    "@types/react": "^18.3.33",
+    "@types/react-dom": "^18.3.7",
+    "@vitejs/plugin-react": "^5.2.0",
+    "electron": "^43.9.2",
+    "electron-builder": "^26.18.0",
+    "electron-vite": "^5.0.0",
+    "lucide-react": "^1.91.0",
+    "motion": "^15.0.2",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1",
+    "tsx": "^4.23.16",
+    "typescript": "^7.0.2",
+    "vite": "^7.3.8",
+    "vitest": "^5.1.2"
+  },
+  "main": "./out/main/index.js",
+  "dependencies": {
+    "@orbit-mouse/core": "*",
+    "koffi": "^2.16.4",
+    "uiohook-napi": "^1.5.5"
+  }
+}
