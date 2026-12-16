@@ -30,7 +30,7 @@ export function validateMap(m: MouseMap): string[] {
       if (!ids.has(b.action)) err.push(`${app.name}: a control uses a missing action "${b.action}".`);
       const mods = b.mods ?? [];
       if (mods.some((x) => !(MODS as readonly string[]).includes(x))) err.push(`${app.name}: unknown modifier.`);
-      if (mods.length && (b.control === 'hold-middle' || b.control.startsWith('gesture-'))) err.push(`${app.name}: holds and gestures take no modifier keys.`);
+      if (mods.length && b.control === 'hold-middle') err.push(`${app.name}: holding the wheel takes no modifier keys.`);
       if ((b.control === 'left' || b.control === 'right') && !mods.length) err.push(`${app.name}: left and right click need a modifier, or the mouse stops clicking.`);
       const key = b.control + '|' + [...mods].sort().join('+');
       if (seen.has(key)) err.push(`${app.name}: the same control is bound twice.`);

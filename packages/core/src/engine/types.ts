@@ -1,8 +1,8 @@
-/** Mouse controls a binding can target. Physical parts plus the holds and gestures built on them.
+/** Mouse controls a binding can target. Physical parts plus the wheel hold built on them.
  *  `dpi` is listed so the drawing can name it, but it never reaches Windows: the mouse handles it. */
 export const CONTROLS = [
   'left', 'right', 'middle', 'wheel-up', 'wheel-down', 'back', 'forward', 'tilt-left', 'tilt-right', 'dpi',
-  'hold-middle', 'gesture-up', 'gesture-down', 'gesture-left', 'gesture-right',
+  'hold-middle',
 ] as const;
 export type Control = (typeof CONTROLS)[number];
 
@@ -39,7 +39,6 @@ export interface Settings {
   enabled: boolean;
   holdMs: number;
   slopPx: number;
-  gesturePx: number;
   sharex: string;
   ahk: string;
 }

@@ -13,9 +13,16 @@ const scriptFile = () => join(dir(), 'zorbit.ahk');
 export function loadMap(): MouseMap {
   try {
     const m = JSON.parse(readFileSync(mapFile(), 'utf8')) as MouseMap;
-    if (m.version === 1) return m;
+    if (m.version === 1) return dropGestures(m);
   } catch { /* first run */ }
   return defaultMap();
+}
+
+/** Right-drag gestures were removed: maps saved before that would no longer validate. */
+function dropGestures(m: MouseMap): MouseMap {
+  delete (m.settings as { gesturePx?: number }).gesturePx;
+  for (const a of m.apps) a.bindings = a.bindings.filter((b) => !String(b.control).startsWith('gesture-'));
+  return m;
 }
 
 function writeAtomic(file: string, text: string) {
@@ -35,15 +42,13 @@ async function ahkPids(scriptName: string): Promise<number[]> {
 
 export interface EngineStatus {
   ahk: boolean; sharex: boolean; running: boolean;
-  /** Another engine (the Jaques Studio one) already drives the mouse: two would fire twice. */
-  conflict: string | null;
 }
 
 export async function status(m = loadMap()): Promise<EngineStatus> {
-  const [mine, studio] = await Promise.all([ahkPids('zorbit.ahk'), ahkPids('mouse.gerado.ahk')]);
+  const mine = await ahkPids('zorbit.ahk');
   return {
     ahk: existsSync(m.settings.ahk), sharex: existsSync(m.settings.sharex),
-    running: mine.length > 0, conflict: studio.length ? 'Jaques Studio is driving the mouse (mouse.gerado.ahk).' : null,
+    running: mine.length > 0,
   };
 }
 
@@ -64,7 +69,7 @@ export async function saveMap(m: MouseMap): Promise<{ errors: string[]; status: 
   if (errors.length) return { errors, status: await status() };
   writeAtomic(mapFile(), JSON.stringify(m, null, 2));
   const st = await status(m);
-  if (!m.settings.enabled || st.conflict || !st.ahk) { await stop(); return { errors: st.conflict && m.settings.enabled ? [st.conflict] : [], status: await status(m) }; }
+  if (!m.settings.enabled || !st.ahk) { await stop(); return { errors: [], status: await status(m) }; }
   const draft = scriptFile() + '.check.ahk';
   writeAtomic(draft, generateScript(m));
   const bad = await check(m.settings.ahk, draft);

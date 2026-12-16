@@ -29,6 +29,6 @@ export function setOrbit(map: MouseMap, appId: string, orbit: string[]): MouseMa
 
 /** Left and right click without a modifier are never rebound: the mouse must keep clicking. */
 export const locked = (c: Control, mods: Mod[]) => (c === 'left' || c === 'right') && !mods.length;
-export const noMods = (c: Control) => c === 'hold-middle' || c.startsWith('gesture-');
+export const noMods = (c: Control) => c === 'hold-middle';
 
 export const MOD_LABEL: Record<Mod, string> = { ctrl: 'Ctrl', shift: 'Shift', alt: 'Alt', win: 'Win' };

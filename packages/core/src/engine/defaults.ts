@@ -71,17 +71,13 @@ export const DEFAULT_LIBRARY: Action[] = [
 export function defaultMap(): MouseMap {
   return {
     version: 1,
-    settings: { enabled: false, holdMs: 220, slopPx: 6, gesturePx: 40, sharex: DEFAULT_SHAREX, ahk: 'C:\\Program Files\\AutoHotkey\\v2\\AutoHotkey64.exe' },
+    settings: { enabled: false, holdMs: 220, slopPx: 6, sharex: DEFAULT_SHAREX, ahk: 'C:\\Program Files\\AutoHotkey\\v2\\AutoHotkey64.exe' },
     keyboard: [],
     library: DEFAULT_LIBRARY.map((x) => ({ ...x })),
     apps: [
       { id: 'global', name: 'All apps', exes: [], orbit: ['shot-region', 'shot-scroll', 'ocr', 'record', 'color-picker', 'clipboard-history'],
         bindings: [{ control: 'hold-middle', action: 'orbit' }, { control: 'back', action: 'back' }, { control: 'forward', action: 'forward' }] },
-      { id: 'chrome', name: 'Chrome', exes: ['chrome.exe', 'msedge.exe', 'brave.exe'], orbit: ['shot-scroll', 'shot-region', 'reopen-tab', 'devtools', 'ocr', 'clipboard-history'],
-        bindings: [
-          { control: 'gesture-left', action: 'back' }, { control: 'gesture-right', action: 'forward' },
-          { control: 'gesture-down', action: 'close-tab' }, { control: 'gesture-up', action: 'reopen-tab' },
-        ] },
+      { id: 'chrome', name: 'Chrome', exes: ['chrome.exe', 'msedge.exe', 'brave.exe'], orbit: ['shot-scroll', 'shot-region', 'reopen-tab', 'devtools', 'ocr', 'clipboard-history'], bindings: [] },
       { id: 'explorer', name: 'File Explorer', exes: ['explorer.exe'], orbit: ['copy-path', 'new-folder', 'rename', 'properties', 'shot-region', 'clipboard-history'], bindings: [] },
       { id: 'figma', name: 'Figma', exes: ['Figma.exe'], orbit: ['figma-copy-png', 'shot-region', 'figma-copy-props', 'figma-paste-props', 'figma-zoom-sel', 'figma-auto-layout'], bindings: [] },
       { id: 'photoshop', name: 'Photoshop', exes: ['Photoshop.exe'], orbit: ['shot-region', 'ps-new', 'ps-export-as', 'ps-stamp', 'ps-transform', 'color-picker'], bindings: [] },

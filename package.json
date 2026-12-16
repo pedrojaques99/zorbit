@@ -2,7 +2,7 @@
   "name": "zorbit",
   "version": "0.0.1",
   "private": true,
-  "description": "Finds your mouse, counts its buttons, draws it, and lets you map every button, wheel and gesture per app.",
+  "description": "Finds your mouse, counts its buttons, draws it, and lets you map every button and the wheel per app.",
   "license": "MIT",
   "type": "module",
   "workspaces": [

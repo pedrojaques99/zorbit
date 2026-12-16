@@ -1,12 +1,12 @@
 # zorbit
 
-Finds any mouse on Windows, counts its buttons, draws your model and lets you map every button,
-the wheel and gestures per app. Hold the wheel and an **orbit** of actions opens around the cursor.
+Finds any mouse on Windows, counts its buttons, draws your model and lets you map every button
+and the wheel per app. Hold the wheel and an **orbit** of actions opens around the cursor.
 
 - **Detection** through Raw Input + HID (via [koffi](https://koffi.dev), no native build): vendor,
   model, declared buttons, and a list of known models for devices that under-report.
 - **A drawing of your mouse** with labelled callouts, lit live as you press each button.
-- **Per-app profiles** with Ctrl/Shift/Alt layers, hold-wheel orbit and right-drag gestures.
+- **Per-app profiles** with Ctrl/Shift/Alt layers and a hold-wheel orbit. Right click is never taken over.
 - **Engine**: generates an [AutoHotkey v2](https://www.autohotkey.com) script and validates it
   with AutoHotkey itself before running it.
 - **Keyboards too**: per-device input (a Razer's M1–M5 can be learned), and a 12-key macro pad.

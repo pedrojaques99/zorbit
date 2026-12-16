@@ -41,3 +41,21 @@ Decisões do dono (2026-12-14): **Windows primeiro**; imagem = **desenho gerado 
 
 Antes de catalogar à mão: avaliar o `libratbag` (MIT, Linux), que tem centenas de `.device` com
 VID/PID. Conferir se traz contagem de botões antes de prometer; senão a base cresce pela calibragem.
+
+## Unificação com o Studio (16/12)
+
+Dois apps mapeavam o mouse (a tela `/mouse` do Jaques Studio e o zorbit) e não podiam rodar juntos
+(cada clique disparava duas vezes). Fica o zorbit; o do Studio foi apagado de vez.
+
+- [x] **Gesto de botão direito + arrasto removido** (pedido do dono: "muito ruim"). O clique direito
+      nunca é tomado. Mapa antigo com `gesture-*` é limpo ao carregar (`dropGestures` em `src/main/engine.ts`).
+- [x] **Bandeja**: fechar a janela não encerra mais (a órbita vive neste processo). `--hidden` sobe só na
+      bandeja; instância única. No PC do dono quem sobe é o hub (`services.json`, serviço `zorbit`).
+- [x] **Mapa do dono migrado** de `engine/mouse-mapa.json` para `%APPDATA%\zorbit\mouse-map.json`
+      (65 ações, 8 perfis, Win+Shift+S → ShareX). Ficaram de fora só os 4 gestos do Chrome.
+- [x] **Studio limpo**: módulo `/mouse`, servidor, gerador `ahk-acao.cjs`, `mouse-mapa.json`, modo mouse
+      do `desktop/orbit.js` (Ctrl+Shift+F22/F23) e o atalho "Jaques Mouse" da inicialização. A órbita F24
+      (conversor de arquivos) continua no Studio. `scripts/mouse/claude-aqui.ps1`, `sharex-como-windows.mjs`
+      e `engine/mouse/print.wav` ficam no jaques-os: o mapa e o ShareX apontam para eles.
+- [ ] **Polimento da órbita que só o Studio tinha**: até 10 itens (hoje 6), nome ao lado do item mirado,
+      ícone do app da frente no centro, micro-interação com mola. Portar de `jaques-os/app/src/orbit/`.

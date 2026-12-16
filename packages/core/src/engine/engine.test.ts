@@ -36,7 +36,7 @@ describe('ahk', () => {
     expect(s).toContain('BIND["global|hold-middle"] := "F_orbit"');
     expect(s).toContain('BIND["global|XButton1"] := "F_back"');
     expect(s).toContain('$XButton1:: Fire("XButton1")');
-    expect(s).toContain('GESTURE_APPS := Map("chrome", 1)');
+    expect(s).not.toContain('$RButton::'); // right click is never taken over
     expect(s).toContain('Send "^!+{F23}"');
     expect(s).not.toContain('F_shot_region()'); // orbit-only actions are run by the orbit, not the script
   });

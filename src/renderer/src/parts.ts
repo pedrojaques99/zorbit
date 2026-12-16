@@ -41,4 +41,4 @@ export function partsFor(m: DetectedMouse, cal: Calibration | undefined, calibra
 
 export const buttonCount = (parts: Iterable<PartId>) => [...parts].filter((p) => BUTTON_PARTS.includes(p)).length;
 
-export const EXTRA_NAME = { 'hold-middle': 'Hold wheel', 'gesture-up': 'Gesture ↑', 'gesture-down': 'Gesture ↓', 'gesture-left': 'Gesture ←', 'gesture-right': 'Gesture →' } as const;
+export const EXTRA_NAME = { 'hold-middle': 'Hold wheel' } as const;

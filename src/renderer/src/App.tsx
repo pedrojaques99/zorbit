@@ -13,7 +13,7 @@ import { SearchField } from '@/components/ui/search-field';
 import { MacroPad, padKeyOfVk, type PadButton } from './MacroPad';
 
 const LIT_MS = 450;
-const EXTRAS: Control[] = ['hold-middle', 'gesture-up', 'gesture-down', 'gesture-left', 'gesture-right'];
+const EXTRAS: Control[] = ['hold-middle'];
 const isKeyboard = (d: DetectedMouse) => d.confidence < 0.5;
 const deviceName = (d: DetectedMouse) => KEYBOARD_NAMES[d.id] ?? d.model;
 const controlName = (c: Control) => (c in PART_NAME ? PART_NAME[c as PartId] : EXTRA_NAME[c as keyof typeof EXTRA_NAME]);
@@ -157,7 +157,7 @@ export function App() {
   return (
     <div className="app">
       <SideNav label="Devices and profiles" storageKey="zorbit:nav" className="nav"
-        brand={<div className="brand"><span className="logo" aria-hidden /><div><b>zorbit</b><small>{status ? (status.running ? 'Engine on' : status.conflict ? 'Studio drives the mouse' : 'Engine off') : '…'}</small></div></div>}
+        brand={<div className="brand"><span className="logo" aria-hidden /><div><b>zorbit</b><small>{status ? (status.running ? 'Engine on' : 'Engine off') : '…'}</small></div></div>}
         brandIcon={<span className="logo" aria-hidden />}
         footer={<button className="ghost" onClick={scan}>Rescan devices</button>}>
         <SideNavGroup label="Devices">
@@ -204,7 +204,7 @@ export function App() {
                 onSelect={(p) => setTarget(p ? { type: 'control', control: p } : null)} />
             </div>
             {!calibrating && (
-              <div className="extras" role="group" aria-label="Holds and gestures">
+              <div className="extras" role="group" aria-label="Holds">
                 {EXTRAS.map((c) => {
                   const b = bindingOf(map, profile, c, []);
                   const on = target?.type === 'control' && target.control === c;
@@ -434,7 +434,6 @@ function EnginePanel(p: { map: MouseMap; status: EngineStatus | null; onChange(m
       <ul className="status">
         <li className={s?.ahk ? 'ok' : 'bad'}>AutoHotkey v2 {s?.ahk ? 'found' : 'missing'}</li>
         <li className={s?.sharex ? 'ok' : 'bad'}>ShareX {s?.sharex ? 'found' : 'missing'}</li>
-        {s?.conflict && <li className="bad">{s.conflict}</li>}
       </ul>
     </section>
   );

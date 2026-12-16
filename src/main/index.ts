@@ -1,4 +1,4 @@
-import { app, BrowserWindow, ipcMain, shell } from 'electron';
+import { app, BrowserWindow, Menu, Tray, ipcMain, nativeImage, shell } from 'electron';
 import { join } from 'node:path';
 import { readFileSync, writeFileSync, mkdirSync } from 'node:fs';
 import { detectMice, readInput, registerSink, WM_INPUT, type MouseMap } from '@zorbit/core';
@@ -55,6 +55,7 @@ ipcMain.handle('calibration:save', (_e, id: string, patch: Omit<Calibration, 'at
 });
 
 function createWindow() {
+  if (win) { if (win.isMinimized()) win.restore(); win.show(); win.focus(); return; }
   win = new BrowserWindow({
     width: 1240, height: 780, minWidth: 980, minHeight: 640,
     backgroundColor: '#0d0e10', title: 'zorbit', autoHideMenuBar: true,
@@ -71,5 +72,41 @@ function createWindow() {
   else win.loadFile(join(__dirname, '../renderer/index.html'), { hash });
 }
 
-app.whenReady().then(() => { createWindow(); initOrbit(); startOnBoot().catch((e) => console.error('[engine]', e)); });
-app.on('window-all-closed', () => app.quit());
+/* The orbit lives in this process, so zorbit keeps running in the tray after the window closes.
+ * `--hidden` starts it there (at login), with no window. */
+let tray: Tray | null = null;
+
+/** Tray icon drawn in code (a ring with a dot in orbit), so there is no asset to ship. */
+function trayIcon() {
+  const n = 32, buf = Buffer.alloc(n * n * 4);
+  const put = (x: number, y: number, a: number) => { const i = (y * n + x) * 4; buf[i] = buf[i + 1] = buf[i + 2] = 255; buf[i + 3] = Math.max(buf[i + 3], a); };
+  for (let y = 0; y < n; y++) for (let x = 0; x < n; x++) {
+    const d = Math.hypot(x + 0.5 - 16, y + 0.5 - 16), dot = Math.hypot(x + 0.5 - 25, y + 0.5 - 7);
+    const ring = 1 - Math.min(1, Math.abs(d - 10) / 1.6), sat = 1 - Math.min(1, Math.max(0, dot - 3.2));
+    put(x, y, Math.round(255 * Math.max(0, ring, sat)));
+  }
+  return nativeImage.createFromBitmap(buf, { width: n, height: n });
+}
+
+function createTray() {
+  tray = new Tray(trayIcon());
+  tray.setToolTip('zorbit');
+  tray.setContextMenu(Menu.buildFromTemplate([
+    { label: 'Open zorbit', click: createWindow },
+    { type: 'separator' },
+    { label: 'Quit', click: () => app.quit() },
+  ]));
+  tray.on('click', createWindow);
+}
+
+if (!app.requestSingleInstanceLock()) app.quit();
+else {
+  app.on('second-instance', (_e, argv) => { if (!argv.includes('--hidden')) createWindow(); });
+  app.whenReady().then(() => {
+    createTray();
+    if (!process.argv.includes('--hidden')) createWindow();
+    initOrbit();
+    startOnBoot().catch((e) => console.error('[engine]', e));
+  });
+  app.on('window-all-closed', () => { /* stays in the tray: the orbit still needs this process */ });
+}
